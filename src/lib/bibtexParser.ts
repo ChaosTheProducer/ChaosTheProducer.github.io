@@ -125,6 +125,7 @@ function getHighlightNames(locale?: string): string[] {
   };
 
   addName(baseConfig.author.name);
+  addName(baseConfig.author.name.replace(/\s*\([^()]+\)/g, ''));
 
   if (runtimeI18n.enabled) {
     runtimeI18n.locales.forEach((localeCode) => {
