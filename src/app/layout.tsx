@@ -54,6 +54,9 @@ export async function generateMetadata(): Promise<Metadata> {
         follow: true,
       },
     },
+    verification: {
+      google: '_OKyEJBfYaLyIOMlkKhco0eIBwEiW7u-WkQAck4cNfs',
+    },
     icons: {
       icon: config.site.favicon,
     },
