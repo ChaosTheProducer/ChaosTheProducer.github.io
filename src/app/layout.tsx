@@ -20,25 +20,51 @@ export async function generateMetadata(): Promise<Metadata> {
   const runtimeI18n = getRuntimeI18nConfig(config.i18n);
   const openGraphLocale = runtimeI18n.defaultLocale === 'zh' ? 'zh_CN' : 'en_US';
 
+  const siteUrl = 'https://chaostheproducer.github.io';
+
   return {
+    metadataBase: new URL(siteUrl),
     title: {
-      default: config.site.title,
-      template: `%s | ${config.site.title}`,
+      default: 'Yingjie Lei (Chace Lei) | Johns Hopkins University',
+      template: `%s | Yingjie Lei`,
     },
     description: config.site.description,
-    keywords: [config.author.name, 'PhD', 'Research', config.author.institution],
-    authors: [{ name: config.author.name }],
-    creator: config.author.name,
-    publisher: config.author.name,
+    keywords: [
+      'Yingjie Lei',
+      'Chace Lei',
+      config.author.name,
+      config.author.institution,
+      'JHU',
+      'MAGIC Lab',
+      'Embodied AI',
+      'Robot Learning',
+      'World Models',
+      'Action Expert',
+      'Representation Learning',
+      'ICLR 2027',
+    ],
+    authors: [{ name: 'Yingjie Lei', url: siteUrl }],
+    creator: 'Yingjie Lei',
+    publisher: 'Yingjie Lei',
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+      },
+    },
     icons: {
       icon: config.site.favicon,
     },
     openGraph: {
       type: 'website',
+      url: `${siteUrl}/`,
       locale: openGraphLocale,
-      title: config.site.title,
+      title: 'Yingjie Lei (Chace Lei) | Johns Hopkins University',
       description: config.site.description,
-      siteName: `${config.author.name}'s Academic Website`,
+      siteName: "Yingjie Lei's Academic Website",
+      images: [config.author.avatar],
     },
   };
 }
@@ -139,6 +165,30 @@ export default function RootLayout({
     <html lang={runtimeI18n.defaultLocale} className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" href={config.site.favicon} type={getIconMimeType(config.site.favicon)} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Yingjie Lei',
+              alternateName: ['Chace Lei', config.author.name],
+              url: 'https://chaostheproducer.github.io/',
+              image: `https://chaostheproducer.github.io${config.author.avatar}`,
+              jobTitle: config.author.title,
+              affiliation: {
+                '@type': 'Organization',
+                name: config.author.institution,
+              },
+              sameAs: [
+                config.social.google_scholar,
+                config.social.github,
+                config.social.orcid,
+                config.social.linkedin,
+              ].filter(Boolean),
+            }).replace(/</g, '\\u003c'),
+          }}
+        />
         <link rel="dns-prefetch" href="https://jialeliu.com" />
         <link rel="preconnect" href="https://jialeliu.com" crossOrigin="" />
         <link

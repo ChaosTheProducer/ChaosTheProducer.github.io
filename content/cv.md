@@ -15,6 +15,7 @@ Embodied AI, robot learning, and representation learning.
 
 ## Selected Publications
 
-- **Draft-and-Target Sampling for Video Generation Policy**. Under review, 2026.
+- **How World Models Misjudge Actions: A Case Study of LeWM**. ICLR 2027.
 - **PrefBench: Evaluating Zero-Shot LLM Agents in Hidden-Preference Personalized Pricing Negotiations**. arXiv preprint, 2026.
+- **Draft-and-Target Sampling for Video Generation Policy**. arXiv preprint, 2026.
 - **Test Time Training for 4D Medical Image Interpolation**. IJCNN 2025, Oral Presentation.
