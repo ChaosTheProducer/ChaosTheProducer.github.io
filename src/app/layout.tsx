@@ -39,7 +39,6 @@ export async function generateMetadata(): Promise<Metadata> {
       'Embodied AI',
       'Robot Learning',
       'World Models',
-      'Action Expert',
       'Representation Learning',
       'ICLR 2027',
     ],
